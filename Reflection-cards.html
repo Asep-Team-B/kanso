@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanso - Reflection Section</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="Reflection-cards.js"></script>
+    <link rel="stylesheet" href="Reflection-cards.css">
+</head>
+
+<body
+    class="bg-earth-50 dark:bg-gray-900 text-earth-800 dark:text-gray-200 font-sans h-screen flex flex-col md:flex-row overflow-hidden transition-colors duration-300">
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-sage-700 dark:bg-sage-500 text-white px-6 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2">
+        <i class="ph ph-info"></i><span id="toast-message">Message</span>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav
+        class="bg-earth-50 dark:bg-gray-900 border-b md:border-b-0 md:border-r border-earth-200 dark:border-gray-800 w-full md:w-72 flex-shrink-0 flex flex-col justify-between z-10 transition-colors duration-300">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-2">
+                <h1 class="text-2xl font-serif text-sage-700 dark:text-sage-400 flex items-center gap-2">
+                    <i class="ph ph-leaf text-sage-500"></i> Kanso
+                </h1>
+                <button id="theme-toggle"
+                    class="p-2 rounded-full hover:bg-earth-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="ph ph-moon text-xl dark:hidden"></i>
+                    <i class="ph ph-sun text-xl hidden dark:block text-sage-300"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-1 overflow-y-auto pb-2 flex-1 scrollbar-hide mt-8">
+                <a href="Main-page.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
+                    <i class="ph ph-house text-xl"></i> Home
+                </a>
+                <a href="Reflection-cards.html"
+                    class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-200">
+                    <i class="ph ph-cards text-xl"></i> Reflection Section
+                </a>
+                <a href="Journal.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
+                    <i class="ph ph-book-bookmark text-xl"></i> Very Own Journal
+                </a>
+                <a href="Tracker.html"
+                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
+                    <i class="ph ph-calendar-check text-xl"></i> Safe-Day Tracker
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-10 flex flex-col items-center relative pb-24">
+        <header class="max-w-3xl text-center mb-10 mt-4 animate-fade-in">
+            <h2 class="text-3xl font-serif text-sage-900 dark:text-sage-300 mb-4">Reflection Section</h2>
+            <p class="text-earth-500 dark:text-gray-400 leading-relaxed mb-6">
+                After a long stressful day, don't you think we need something to clear up our minds? Untangle the
+                tangled mess that is our brains? Get a shuffled prompt to write a reflection about, donate 3-5 minutes
+                of your time and write to your hearts content.
+            </p>
+            <div
+                class="inline-flex items-center gap-2 bg-earth-200 dark:bg-gray-700 text-earth-800 dark:text-gray-200 px-4 py-2 rounded-full text-sm font-medium">
+                <i class="ph ph-sparkle text-sage-500"></i> Prompt, Think, Reflect, Write!
+            </div>
+        </header>
+
+        <!-- Layered Prompt Card Stack -->
+        <div class="relative w-full max-w-lg mb-8 animate-fade-in">
+            <div
+                class="absolute inset-0 bg-earth-200/70 dark:bg-gray-800/70 rounded-[2rem] transform -rotate-2 scale-[0.98]">
+            </div>
+            <div
+                class="absolute inset-0 bg-sage-100/80 dark:bg-gray-700/60 rounded-[2rem] transform rotate-2 scale-[0.99]">
+            </div>
+            <div
+                class="bg-gray-200 dark:bg-gray-700 rounded-[2rem] w-full p-10 text-center shadow-md relative overflow-hidden border border-white/50 dark:border-gray-600">
+                <div
+                    class="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent dark:from-black/10 dark:to-transparent pointer-events-none">
+                </div>
+                <p id="prompt-text"
+                    class="text-2xl font-serif text-earth-900 dark:text-gray-100 leading-relaxed relative z-10">
+                    What went well today, what felt challenging, and what did I learn from it?
+                </p>
+            </div>
+        </div>
+
+        <!-- Unlocked State: Reflection Input -->
+        <div id="reflection-form" class="w-full max-w-lg flex flex-col gap-4 animate-fade-in">
+            <textarea id="reflection-input"
+                class="w-full bg-white dark:bg-gray-800 dark:text-gray-200 border border-earth-200 dark:border-gray-700 rounded-3xl p-5 min-h-[150px] shadow-sm focus:outline-none focus:border-sage-500 resize-none transition-colors"
+                placeholder="Write your reflection here..."></textarea>
+            <div class="flex gap-4">
+                <button onclick="shufflePrompt()"
+                    class="flex-1 bg-earth-100 hover:bg-earth-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-earth-800 dark:text-gray-300 py-3 rounded-2xl font-medium transition-colors border border-earth-200 dark:border-gray-600">
+                    Shuffle Prompt
+                </button>
+                <button onclick="saveReflection()"
+                    class="flex-1 bg-sage-700 hover:bg-sage-900 dark:bg-sage-600 text-white py-3 rounded-2xl font-medium transition-colors shadow-sm">
+                    Save to Journal
+                </button>
+            </div>
+        </div>
+
+        <!-- Locked State: Shown after completing today's reflection -->
+        <div id="locked-actions"
+            class="hidden w-full max-w-lg flex flex-col sm:flex-row gap-4 justify-center mt-2 animate-fade-in">
+            <a href="Journal.html"
+                class="bg-sage-700 hover:bg-sage-900 dark:bg-sage-600 text-white px-6 py-3 rounded-2xl font-medium transition-colors text-center shadow-sm">
+                Read in Very Own Journal
+            </a>
+            <button onclick="openBadgesModal()"
+                class="bg-earth-100 hover:bg-earth-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-earth-800 dark:text-gray-200 px-6 py-3 rounded-2xl font-medium transition-colors border border-earth-200 dark:border-gray-600">
+                View My Badges
+            </button>
+        </div>
+
+        <footer style="margin-top: auto; text-align: center; padding: 15px; font-size: 15px;">
+            <small>Created by Students from SMA Al-Izhar Pondok Labu and Chungsan Senior High School | Team B</small>
+        </footer>
+    </main>
+
+    <!-- Floating Bottom-Right Companion Button -->
+    <button id="floating-avatar-btn" onclick="openBadgesModal()" title="View Your Badges"
+        class="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full bg-white dark:bg-gray-800 border-2 border-sage-400 dark:border-sage-500 shadow-lg hover:scale-105 transition-transform flex items-center justify-center">
+        <img id="floating-avatar-img" src="" alt="Your Companion"
+            class="w-12 h-12 object-contain pixel-art rounded-full">
+        <span id="floating-level-badge"
+            class="absolute -top-2 -left-2 bg-sage-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">Lv.1</span>
+    </button>
+
+    <!-- Floating Bottom-Right Companion Button -->
+    <button>
+        <img id="floating-avatar-img" src="" alt="Your Companion"
+            class="hidden w-12 h-12 object-contain pixel-art rounded-full">
+        <span id="floating-level-badge"
+            class="hidden absolute -top-2 -left-2 bg-sage-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">Lv.1</span>
+    </button>
+
+    <!-- Badges Collection Pop-up Modal -->
+    <div id="badges-modal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div
+            class="bg-earth-50 dark:bg-gray-800 rounded-3xl w-full max-w-3xl p-6 md:p-8 shadow-2xl border border-earth-200 dark:border-gray-700 max-h-[85vh] flex flex-col animate-fade-in">
+            <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-3">
+                    <h3 class="text-2xl font-serif text-sage-900 dark:text-sage-300">Badges</h3>
+                    <span id="badges-level-tag"
+                        class="bg-sage-100 dark:bg-gray-700 text-sage-800 dark:text-sage-300 text-xs font-semibold px-3 py-1 rounded-full">Level
+                        1</span>
+                </div>
+                <button onclick="closeBadgesModal()"
+                    class="text-earth-400 hover:text-earth-600 dark:hover:text-gray-200"><i
+                        class="ph ph-x text-xl"></i></button>
+            </div>
+            <p id="badges-progress-text" class="text-sm text-earth-500 dark:text-gray-400 mb-6"></p>
+            <div class="overflow-y-auto pr-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4" id="badges-grid">
+            </div>
+        </div>
+    </div>
+    
+    <script src="Reflection-cards.js"></script>
+</body>
+
+</html>

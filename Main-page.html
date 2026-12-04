@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanso - Home</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="Main-page.css">
+</head>
+
+<body
+    class="bg-earth-50 dark:bg-gray-900 text-earth-800 dark:text-gray-200 font-sans h-screen flex flex-col md:flex-row overflow-hidden transition-colors duration-300">
+
+    <!-- Toast Notification -->
+    <div id="toast"
+        class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-sage-700 dark:bg-sage-500 text-white px-6 py-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2">
+        <i class="ph ph-info"></i><span id="toast-message">Message</span>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav
+        class="bg-earth-50 dark:bg-gray-900 border-b md:border-b-0 md:border-r border-earth-200 dark:border-gray-800 w-full md:w-72 flex-shrink-0 flex flex-col justify-between z-10 transition-colors duration-300">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex justify-between items-center mb-2">
+                <h1 class="text-2xl font-serif text-sage-700 dark:text-sage-400 flex items-center gap-2">
+                    <i class="ph ph-leaf text-sage-500"></i> Kanso
+                </h1>
+                <button id="theme-toggle"
+                    class="p-2 rounded-full hover:bg-earth-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="ph ph-moon text-xl dark:hidden"></i>
+                    <i class="ph ph-sun text-xl hidden dark:block text-sage-300"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-1 overflow-y-auto pb-2 flex-1 scrollbar-hide mt-8">
+                <a href="Main-page.html"
+                    class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-200">
+                    <i class="ph ph-house text-xl"></i> Home
+                </a>
+                <a href="Reflection-cards.html" onclick="handleActivityClick(event, 'Reflection-cards.html')"
+                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
+                    <i class="ph ph-cards text-xl"></i> Reflection Section
+                </a>
+                <a href="Journal.html" onclick="handleActivityClick(event, 'Journal.html')"
+                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
+                    <i class="ph ph-book-bookmark text-xl"></i> Very Own Journal
+                </a>
+                <a href="Tracker.html" onclick="handleActivityClick(event, 'Tracker.html')"
+                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
+                    <i class="ph ph-calendar-check text-xl"></i> Safe-Day Tracker
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-10 relative">
+        <section class="max-w-5xl mx-auto animate-fade-in flex flex-col justify-center min-h-full pb-20">
+            <header class="mb-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-serif text-sage-900 dark:text-sage-300 mb-4">The world has alot of
+                    hard studying propaganda, but where's all the love for the hard rest propaganda?</h2>
+                <p class="text-lg text-earth-800 dark:text-gray-300 leading-relaxed max-w-2xl mx-auto">
+                    So take a rest! Pick which activity you wanna do first to get your mind out of stress
+                </p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <a href="Reflection-cards.html" onclick="handleActivityClick(event, 'Reflection-cards.html')"
+                    class="group bg-white dark:bg-gray-800 p-8 rounded-3xl border border-earth-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center">
+                    <div
+                        class="w-16 h-16 bg-sage-50 dark:bg-gray-700 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-cards text-3xl text-sage-500"></i>
+                    </div>
+                    <h3 class="text-xl font-medium text-sage-700 dark:text-sage-400 mb-3">Reflection Section</h3>
+                    <p class="text-sm text-earth-500 dark:text-gray-400">Get a thought-provoking prompt and write a
+                        short reflection</p>
+                </a>
+
+                <a href="Journal.html" onclick="handleActivityClick(event, 'Journal.html')"
+                    class="group bg-white dark:bg-gray-800 p-8 rounded-3xl border border-earth-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center">
+                    <div
+                        class="w-16 h-16 bg-earth-100 dark:bg-gray-700 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-book-bookmark text-3xl text-earth-600 dark:text-earth-400"></i>
+                    </div>
+                    <h3 class="text-xl font-medium text-sage-700 dark:text-sage-400 mb-3">Your Very Own Journal</h3>
+                    <p class="text-sm text-earth-500 dark:text-gray-400">Share your every-day thoughts, milestones,
+                        achievements, ideas, anything's welcome</p>
+                </a>
+
+                <a href="Tracker.html" onclick="handleActivityClick(event, 'Tracker.html')"
+                    class="group bg-white dark:bg-gray-800 p-8 rounded-3xl border border-earth-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-center text-center">
+                    <div
+                        class="w-16 h-16 bg-sage-50 dark:bg-gray-700 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-calendar-check text-3xl text-sage-500"></i>
+                    </div>
+                    <h3 class="text-xl font-medium text-sage-700 dark:text-sage-400 mb-3">Safe-Day Tracker</h3>
+                    <p class="text-sm text-earth-500 dark:text-gray-400">Too much on your mind? Mark all your worries in
+                        this planner so can flag stressful days</p>
+                </a>
+            </div>
+        </section>
+
+        <footer style="margin-top: auto; text-align: center; padding: 15px; font-size: 15px;">
+            <small>Created by Students from SMA Al-Izhar Pondok Labu and Chungsan Senior High School | Team B</small>
+        </footer>
+    </main>
+
+    <!-- Floating Bottom-Right Button (! before picking avatar -> Avatar after picking) -->
+    <button id="floating-avatar-btn" onclick="handleFloatingBtnClick()" title="Choose your Avatar"
+        class="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full bg-white dark:bg-gray-800 border-2 border-sage-400 dark:border-sage-500 shadow-lg hover:scale-105 transition-transform flex items-center justify-center">
+        <!-- State 1: Exclamation Mark -->
+        <div id="floating-exclamation"
+            class="w-full h-full rounded-full flex items-center justify-center text-terracotta-400 animate-gentle-pulse">
+            <span class="font-serif font-bold text-3xl select-none">!</span>
+            <span
+                class="absolute -top-1 -right-1 w-4 h-4 bg-terracotta-400 rounded-full border-2 border-white dark:border-gray-900"></span>
+        </div>
+
+        <!-- State 2: Chosen Avatar + Level -->
+        <img id="floating-avatar-img" src="" alt="Your Companion"
+            class="hidden w-12 h-12 object-contain pixel-art rounded-full">
+        <span id="floating-level-badge"
+            class="hidden absolute -top-2 -left-2 bg-sage-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">Lv.1</span>
+    </button>
+
+    <!-- 1. CHOOSE YOUR AVATAR POP-UP MODAL -->
+    <div id="avatar-picker-modal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div
+            class="bg-earth-50 dark:bg-gray-800 rounded-3xl w-full max-w-2xl p-6 md:p-8 shadow-2xl border border-earth-200 dark:border-gray-700 animate-fade-in text-center relative">
+            <button onclick="closeAvatarPicker()"
+                class="absolute top-5 right-5 text-earth-400 hover:text-earth-600 dark:hover:text-gray-200">
+                <i class="ph ph-x text-xl"></i>
+            </button>
+            <h3 class="text-2xl md:text-3xl font-serif text-sage-900 dark:text-sage-300 mb-2">Choose your Avatar</h3>
+            <p class="text-sm text-earth-500 dark:text-gray-400 mb-6">Pick a companion before you begin. Once chosen,
+                tap your companion in the corner anytime to view your badges!</p>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6" id="avatar-picker-grid">
+                <!-- Avatar cards injected via JS -->
+            </div>
+
+            <button onclick="confirmAvatarAndGo()"
+                class="bg-sage-700 hover:bg-sage-900 dark:bg-sage-600 dark:hover:bg-sage-500 text-white px-8 py-3 rounded-full font-medium transition-colors shadow-sm">
+                Confirm Avatar
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. BADGES COLLECTION POP-UP MODAL -->
+    <div id="badges-modal"
+        class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div
+            class="bg-earth-50 dark:bg-gray-800 rounded-3xl w-full max-w-3xl p-6 md:p-8 shadow-2xl border border-earth-200 dark:border-gray-700 max-h-[85vh] flex flex-col animate-fade-in">
+            <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-3">
+                    <h3 class="text-2xl font-serif text-sage-900 dark:text-sage-300">Badges</h3>
+                    <span id="badges-level-tag"
+                        class="bg-sage-100 dark:bg-gray-700 text-sage-800 dark:text-sage-300 text-xs font-semibold px-3 py-1 rounded-full">Level
+                        1</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="switchAvatarFromBadges()"
+                        class="text-xs text-sage-600 dark:text-sage-400 hover:underline">Change Avatar</button>
+                    <button onclick="closeBadgesModal()"
+                        class="text-earth-400 hover:text-earth-600 dark:hover:text-gray-200"><i
+                            class="ph ph-x text-xl"></i></button>
+                </div>
+            </div>
+            <p id="badges-progress-text" class="text-sm text-earth-500 dark:text-gray-400 mb-6">Complete your daily
+                reflection once a day to level up and unlock badges.</p>
+
+            <div class="overflow-y-auto pr-1 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4" id="badges-grid">
+                <!-- Badges injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="Main-page.js"></script>
+</body>
+</html>
