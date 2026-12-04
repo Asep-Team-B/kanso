@@ -11,6 +11,15 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="Main-page.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#5a6d64">
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
 </head>
 
 <body
