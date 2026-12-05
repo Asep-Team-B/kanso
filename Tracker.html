@@ -21,7 +21,7 @@
         <i class="ph ph-info"></i><span id="toast-message">Message</span>
     </div>
 
-    <nav
+     <nav
         class="bg-earth-50 dark:bg-gray-900 border-b md:border-b-0 md:border-r border-earth-200 dark:border-gray-800 w-full md:w-72 flex-shrink-0 flex flex-col justify-between z-10 transition-colors duration-300">
         <div class="p-6 h-full flex flex-col">
             <div class="flex justify-between items-center mb-2">
@@ -33,24 +33,29 @@
                     <i class="ph ph-moon text-xl dark:hidden"></i>
                     <i class="ph ph-sun text-xl hidden dark:block text-sage-300"></i>
                 </button>
+                <button id="lang-toggle" onclick="toggleLanguage()"
+                    style="background:none; border:1px solid currentColor; color:inherit; border-radius:6px; padding:3px 8px; font-size:0.8rem; cursor:pointer; margin-left:8px;">繁中</button>
             </div>
 
             <div class="flex flex-col gap-1 overflow-y-auto pb-2 flex-1 scrollbar-hide mt-8">
                 <a href="Main-page.html"
-                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
-                    <i class="ph ph-house text-xl"></i> Home
+                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-200">
+                    <i class="ph ph-house text-xl"></i> <span data-i18n="nav_home">Home</span>
                 </a>
-                <a href="Reflection-cards.html"
+                <a href="Reflection-cards.html" onclick="handleActivityClick(event, 'Reflection-cards.html')"
                     class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
-                    <i class="ph ph-cards text-xl"></i> Reflection Section
+                    <i class="ph ph-cards text-xl"></i>
+                    <span data-i18n="nav_reflection">Reflection Section</span>
                 </a>
-                <a href="Journal.html"
+                <a href="Journal.html" onclick="handleActivityClick(event, 'Journal.html')"
                     class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
-                    <i class="ph ph-book-bookmark text-xl"></i> Very Own Journal
+                    <i class="ph ph-book-bookmark text-xl"></i>
+                    <span data-i18n="nav_journal">Very Own Journal</span>
                 </a>
-                <a href="Tracker.html"
-                    class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-200">
-                    <i class="ph ph-calendar-check text-xl"></i> Safe-Day Tracker
+                <a href="Tracker.html" onclick="handleActivityClick(event, 'Tracker.html')"
+                    class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
+                    <i class="ph ph-calendar-check text-xl"></i>
+                    <span data-i18n="nav_tracker">Safe-day Tracker</span>
                 </a>
             </div>
         </div>
@@ -61,8 +66,8 @@
             <header
                 class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
-                    <h2 class="text-3xl font-serif text-sage-900 dark:text-sage-300 mb-2">Safe-Day Tracker</h2>
-                    <p class="text-earth-500 dark:text-gray-400 max-w-3xl leading-relaxed">Overwhelmed by heavy
+                    <h2 class="text-3xl font-serif text-sage-900 dark:text-sage-300 mb-2" data-i18n="tracker_title">Safe-Day Tracker</h2>
+                    <p class="text-earth-500 dark:text-gray-400 max-w-3xl leading-relaxed" data-i18n="tracker_desc">Overwhelmed by heavy
                         school/campus workload and in need of assistance? Fear not! This planner tracks all of your
                         deadline so you don't get too stressed. School and campus work is important, but how will you do
                         everything if you don't remember to take care of yourself?</p>
@@ -84,46 +89,48 @@
             <div
                 class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-sm p-6 shadow-xl border border-earth-100 dark:border-gray-700">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 id="modal-title-text" class="text-xl font-medium text-sage-900 dark:text-sage-300">Add Worry
+                    <h3 id="modal-title-text" class="text-xl font-medium text-sage-900 dark:text-sage-300" data-i18n="tracker_modal_add">Add Worry
                     </h3>
                     <button onclick="closeModal()" class="text-earth-400 hover:text-earth-600"><i
                             class="ph ph-x text-xl"></i></button>
                 </div>
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-xs text-earth-500 dark:text-gray-400 mb-1">Title</label>
-                        <input type="text" id="deadline-title" placeholder="What's on your mind?"
+                        <label class="block text-xs text-earth-500 dark:text-gray-400 mb-1" data-i18n="tracker_lavel_title">Title</label>
+                        <input data-i18n-placheholder="tracker_ph_title" type="text" id="deadline-title" placeholder="What's on your mind?"
                             class="w-full bg-earth-50 dark:bg-gray-900 dark:text-gray-200 border border-earth-200 dark:border-gray-700 rounded-xl p-3 focus:outline-none focus:border-sage-500">
                     </div>
                     <div>
-                        <label class="block text-xs text-earth-500 dark:text-gray-400 mb-1">Date</label>
+                        <label class="block text-xs text-earth-500 dark:text-gray-400 mb-1" data-i18n="tracker_label_date">Date</label>
                         <input type="date" id="deadline-date"
                             class="w-full bg-earth-50 dark:bg-gray-900 dark:text-gray-200 border border-earth-200 dark:border-gray-700 rounded-xl p-3 focus:outline-none focus:border-sage-500">
                     </div>
                     <div>
-                        <label class="block text-xs text-earth-500 dark:text-gray-400 mb-1">Difficulty Level
+                        <label class="block text-xs text-earth-500 dark:text-gray-400 mb-1" data-i18n="tracker_label_diff">Difficulty Level
                             (1-5)</label>
                         <select id="deadline-diff"
                             class="w-full bg-earth-50 dark:bg-gray-900 dark:text-gray-200 border border-earth-200 dark:border-gray-700 rounded-xl p-3 focus:outline-none focus:border-sage-500">
-                            <option value="1">Level 1 (Very Light)</option>
-                            <option value="2">Level 2 (Light)</option>
-                            <option value="3">Level 3 (Moderate)</option>
-                            <option value="4">Level 4 (Heavy)</option>
-                            <option value="5">Level 5 (Severe)</option>
+                            <option value="1"><span data-i18n="tracker_diff_1"> Level 1 (Very Light)</span></option>
+                            <option value="2"><span data-i18n="tracker_diff_2"> Level 2 (Very Light)</span></option>
+                            <option value="3"><span data-i18n="tracker_diff_3"> Level 3 (Very Light)</span></option>
+                            <option value="4"><span data-i18n="tracker_diff_4"> Level 4 (Very Light)</span></option>
+                            <option value="5"><span data-i18n="tracker_diff_5"> Level 5 (Very Light)</span></option>
                         </select>
                     </div>
                     <button id="modal-submit-btn" onclick="saveDeadline()"
-                        class="w-full bg-sage-700 hover:bg-sage-900 dark:bg-sage-600 text-white py-3 rounded-xl font-medium transition-colors mt-2">Add
-                        to Planner</button>
+                        class="w-full bg-sage-700 hover:bg-sage-900 dark:bg-sage-600 text-white py-3 rounded-xl font-medium transition-colors mt-2"><span data-18n="tracker_submit_btn">Add
+                        to Planner</span></button>
                 </div>
             </div>
         </div>
 
         <footer style="margin-top: auto; text-align: center; padding: 15px; font-size: 15px;">
-            <small>Created by Students from SMA Al-Izhar Pondok Labu and Chungsan Senior High School | Team B</small>
+            <small data-i18n="footer">Created by Students from SMA Al-Izhar Pondok Labu and Chungsan Senior High School | Team B</small>
         </footer>
     </main>
 
+    <script src="lang.js"></script>
     <script src="Tracker.js"></script>
 </body>
+
 </html>
