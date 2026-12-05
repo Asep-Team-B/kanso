@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kanso-app-v1'
+const CACHE_NAME = 'kanso-app-v14'
 
 const ASSETS_TO_CACHE = [
     './',
@@ -18,6 +18,7 @@ const ASSETS_TO_CACHE = [
     './Game.html',
     './Game.css',
     './Game.js',
+    './lang.js',
     './manifest.json',
     './assets/app-icon.png',
 
@@ -73,6 +74,7 @@ self.addEventListener('activate', (event) => {
 
 // 3. Fetch: Serve saved files offline, or fetch from network if online
 self.addEventListener('fetch', (event) => {
+  if (!event.request.url.startsWith(self.location.origin)) return;
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       return cachedResponse || fetch(event.request);
