@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kanso-app-v14'
+const CACHE_NAME = 'kanso-app-v2'
 
 const ASSETS_TO_CACHE = [
     './',
