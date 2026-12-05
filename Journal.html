@@ -21,7 +21,7 @@
         <i class="ph ph-info"></i><span id="toast-message">Message</span>
     </div>
 
-    <nav
+ <nav
         class="bg-earth-50 dark:bg-gray-900 border-b md:border-b-0 md:border-r border-earth-200 dark:border-gray-800 w-full md:w-72 flex-shrink-0 flex flex-col justify-between z-10 transition-colors duration-300">
         <div class="p-6 h-full flex flex-col">
             <div class="flex justify-between items-center mb-2">
@@ -33,24 +33,29 @@
                     <i class="ph ph-moon text-xl dark:hidden"></i>
                     <i class="ph ph-sun text-xl hidden dark:block text-sage-300"></i>
                 </button>
+                <button id="lang-toggle" onclick="toggleLanguage()"
+                    style="background:none; border:1px solid currentColor; color:inherit; border-radius:6px; padding:3px 8px; font-size:0.8rem; cursor:pointer; margin-left:8px;">繁中</button>
             </div>
 
             <div class="flex flex-col gap-1 overflow-y-auto pb-2 flex-1 scrollbar-hide mt-8">
                 <a href="Main-page.html"
-                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
-                    <i class="ph ph-house text-xl"></i> Home
+                    class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-200">
+                    <i class="ph ph-house text-xl"></i> <span data-i18n="nav_home">Home</span>
                 </a>
-                <a href="Reflection-cards.html"
+                <a href="Reflection-cards.html" onclick="handleActivityClick(event, 'Reflection-cards.html')"
                     class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
-                    <i class="ph ph-cards text-xl"></i> Reflection Section
+                    <i class="ph ph-cards text-xl"></i>
+                    <span data-i18n="nav_reflection">Reflection Section</span>
                 </a>
-                <a href="Journal.html"
-                    class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-200">
-                    <i class="ph ph-book-bookmark text-xl"></i> Very Own Journal
+                <a href="Journal.html" onclick="handleActivityClick(event, 'Journal.html')"
+                    class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
+                    <i class="ph ph-book-bookmark text-xl"></i>
+                    <span data-i18n="nav_journal">Very Own Journal</span>
                 </a>
-                <a href="Tracker.html"
+                <a href="Tracker.html" onclick="handleActivityClick(event, 'Tracker.html')"
                     class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-colors hover:bg-earth-100 dark:hover:bg-gray-800 dark:text-gray-300">
-                    <i class="ph ph-calendar-check text-xl"></i> Safe-Day Tracker
+                    <i class="ph ph-calendar-check text-xl"></i>
+                    <span data-i18n="nav_tracker">Safe-day Tracker</span>
                 </a>
             </div>
         </div>
@@ -61,14 +66,14 @@
             <header
                 class="mb-10 text-center md:text-left flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
-                    <h2 class="text-3xl font-serif text-sage-900 dark:text-sage-300 mb-2">Very Own Journal</h2>
-                    <p class="text-earth-500 dark:text-gray-400 max-w-2xl">Think you Kanso't done anything the past few
+                    <h2 class="text-3xl font-serif text-sage-900 dark:text-sage-300 mb-2" data="journal_title">Very Own Journal</h2>
+                    <p class="text-earth-500 dark:text-gray-400 max-w-2xl" data-i18n="journal_desc">Think you Kanso't done anything the past few
                         days, weeks, months, or year? Take a look and see how far you've come! Appreciate what other's
                         have done, but don't forget your own ideas, achievements, stories, and thoughts.</p>
                 </div>
                 <button onclick="openModal()"
                     class="bg-sage-700 hover:bg-sage-900 dark:bg-sage-600 dark:hover:bg-sage-800 text-white px-5 py-2 rounded-full transition-colors text-sm font-medium flex items-center gap-2 flex-shrink-0">
-                    <i class="ph ph-plus font-bold"></i> Add Entry
+                    <i class="ph ph-plus font-bold"></i> <span data-i18n="journal_add_btn">Add Entry</span>
                 </button>
             </header>
 
@@ -83,7 +88,7 @@
             <div
                 class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-lg p-6 shadow-xl border border-earth-100 dark:border-gray-700 max-h-[90vh] overflow-y-auto">
                 <div class="flex justify-between items-center mb-4">
-                    <h3 id="modal-title-text" class="text-xl font-medium text-sage-900 dark:text-sage-300">New Entry
+                    <h3 id="modal-title-text" class="text-xl font-medium text-sage-900 dark:text-sage-300" data-i18n="journal_modal_new">New Entry
                     </h3>
                     <button onclick="closeModal()" class="text-earth-400 hover:text-earth-600"><i
                             class="ph ph-x text-xl"></i></button>
@@ -91,7 +96,7 @@
                 <div class="space-y-4">
                     <!-- Photo Upload -->
                     <div>
-                        <label id="label-photo" class="block text-sm text-earth-500 dark:text-gray-400 mb-2">Add
+                        <label id="label-photo" class="block text-sm text-earth-500 dark:text-gray-400 mb-2" data-i18n="journal_add_photo">Add
                             Photo</label>
                         <input type="file" id="j-photo" accept="image/*"
                             class="w-full text-sm text-earth-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-medium file:bg-sage-50 file:text-sage-700 hover:file:bg-sage-100 dark:file:bg-gray-700 dark:file:text-gray-200">
@@ -101,37 +106,38 @@
                     </div>
 
                     <div>
-                        <label id="label-title" class="block text-sm text-earth-500 dark:text-gray-400 mb-1 hidden">Edit
+                        <label id="label-title" class="block text-sm text-earth-500 dark:text-gray-400 mb-1 hidden" data-i18n="journal_edit_title">Edit
                             Title</label>
-                        <input type="text" id="j-title" placeholder="Title"
+                        <input data-i18n-placeholder="journal_ph_title" type="text" id="j-title" placeholder="Title"
                             class="w-full bg-earth-50 dark:bg-gray-900 dark:text-gray-200 border border-earth-200 dark:border-gray-700 rounded-xl p-3 focus:outline-none focus:border-sage-500 transition-colors">
                     </div>
 
                     <div>
-                        <label id="label-date" class="block text-sm text-earth-500 dark:text-gray-400 mb-1 hidden">Edit
+                        <label id="label-date" class="block text-sm text-earth-500 dark:text-gray-400 mb-1 hidden" data-i18n="journal_edit_title">Edit
                             Date and Time</label>
-                        <input type="text" id="j-date" placeholder="Date and Time"
+                        <input data-i18n-placeholder="journal_ph_date" type="text" id="j-date" placeholder="Date and Time"
                             class="w-full bg-earth-50 dark:bg-gray-900 dark:text-gray-200 border border-earth-200 dark:border-gray-700 rounded-xl p-3 focus:outline-none focus:border-sage-500 transition-colors">
                     </div>
 
                     <div>
-                        <label id="label-desc" class="block text-sm text-earth-500 dark:text-gray-400 mb-1 hidden">Edit
+                        <label id="label-desc" class="block text-sm text-earth-500 dark:text-gray-400 mb-1 hidden" data-i18n="journal_edit_desc">Edit
                             Description</label>
-                        <textarea id="j-desc" placeholder="Description..."
+                        <textarea data-18n-placeholder="journal_ph_desc" id="j-desc" placeholder="Description..."
                             class="w-full bg-earth-50 dark:bg-gray-900 dark:text-gray-200 border border-earth-200 dark:border-gray-700 rounded-xl p-3 h-32 focus:outline-none focus:border-sage-500 resize-none transition-colors"></textarea>
                     </div>
 
                     <button onclick="saveJournal()"
-                        class="w-full bg-sage-700 hover:bg-sage-900 dark:bg-sage-600 text-white py-3 rounded-xl font-medium transition-colors">Save</button>
+                        class="w-full bg-sage-700 hover:bg-sage-900 dark:bg-sage-600 text-white py-3 rounded-xl font-medium transition-colors" data-i18n="journal_save_btn">Save</button>
                 </div>
             </div>
         </div>
 
         <footer style="margin-top: auto; text-align: center; padding: 15px; font-size: 15px;">
-            <small>Created by Students from SMA Al-Izhar Pondok Labu and Chungsan Senior High School | Team B</small>
+            <small data-i18n="footer">Created by Students from SMA Al-Izhar Pondok Labu and Chungsan Senior High School | Team B</small>
         </footer>
     </main>
 
+    <script src="lang.js"></script>
     <script src="Journal.js"></script>
 </body>
 </html>
