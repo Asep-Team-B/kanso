@@ -8,7 +8,7 @@ const translations = {
         footer: "Created by Students from SMA Al-Izhar Pondok Labu and Chungsan Senior High School | Team B",
 
         // Main Page
-        hero_title: "The world has alot of hard studying propaganda, but where's all the love for the hard rest propaganda?",
+        hero_title: "The world has a lot of hard studying propaganda, but where's all the love for the hard rest propaganda?",
         hero_subtitle: "So take a rest! Pick which activity you wanna do first to get your mind out of stress",
         card1_title: "Reflection Section",
         card1_desc: "Get a thought-provoking prompt and write a short reflection",
